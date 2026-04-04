@@ -7,7 +7,7 @@
 class CPU_PROFILER
 {
 public:
-    CPU_PROFILER(std::string tag = 0);
+    CPU_PROFILER(std::string tag = "");
     ~CPU_PROFILER();
 
 private:
@@ -18,7 +18,7 @@ private:
 class MEMORY_PROFILER
 {
 public:
-    MEMORY_PROFILER(std::string tag = 0);
+    MEMORY_PROFILER(std::string tag = "");
     ~MEMORY_PROFILER();
 
 private:

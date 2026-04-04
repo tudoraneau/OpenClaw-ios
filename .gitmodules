@@ -1,0 +1,12 @@
+[submodule "Frameworks/SDL"]
+	path = Frameworks/SDL
+	url = https://github.com/libsdl-org/SDL.git
+[submodule "Frameworks/SDL_image"]
+	path = Frameworks/SDL_image
+	url = https://github.com/libsdl-org/SDL_image.git
+[submodule "Frameworks/SDL_mixer"]
+	path = Frameworks/SDL_mixer
+	url = https://github.com/libsdl-org/SDL_mixer.git
+[submodule "Frameworks/SDL_ttf"]
+	path = Frameworks/SDL_ttf
+	url = https://github.com/libsdl-org/SDL_ttf.git

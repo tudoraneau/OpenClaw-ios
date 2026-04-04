@@ -1666,7 +1666,7 @@ void BaseBossAIStateComponennt::VOnHealthBelowZero(DamageType damageType, int so
 
 void BaseBossAIStateComponennt::ActorEnteredBossAreaDelegate(IEventDataPtr pEvent)
 {
-    assert(this && m_pAnimationComponent != NULL);
+    assert(m_pAnimationComponent != NULL);
     m_pAnimationComponent->SetAnimation(m_BossDialogAnimation);
 
     IEventMgr::Get()->VTriggerEvent(IEventDataPtr(new EventData_Boss_Health_Changed(100, m_pHealthComponent->GetHealth())));
