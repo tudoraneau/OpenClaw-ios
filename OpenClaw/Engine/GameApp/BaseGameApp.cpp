@@ -29,6 +29,10 @@
 #include <TargetConditionals.h>
 #endif
 
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+#include "../UserInterface/Touch/VpadOverlay.h"
+#endif
+
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
 #endif
@@ -358,6 +362,20 @@ void BaseGameApp::OnEvent(SDL_Event& event)
         case SDL_FINGERDOWN:
         case SDL_FINGERMOTION:
         {
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+            {
+                bool consumed = false;
+                switch (event.type) {
+                    case SDL_FINGERDOWN:
+                        consumed = VPadHandleFingerDown(&event.tfinger, m_pWindow); break;
+                    case SDL_FINGERMOTION:
+                        consumed = VPadHandleFingerMotion(&event.tfinger, m_pWindow); break;
+                    case SDL_FINGERUP:
+                        consumed = VPadHandleFingerUp(&event.tfinger); break;
+                }
+                if (consumed) break;
+            }
+#endif
             if (m_pTouchManager) {
                 switch (event.type) {
                     case SDL_FINGERUP:
@@ -1023,6 +1041,9 @@ bool BaseGameApp::InitializeLocalization(GameOptions& gameOptions)
 bool BaseGameApp::InitializeTouchManager(GameOptions& gameOptions)
 {
     auto& touchScreenConfig = GetControlOptions()->touchScreen;
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+    VPadInit();
+#endif
     if (touchScreenConfig.enable) {
         SDL_LogInfo(SDL_LOG_CATEGORY_APPLICATION, ">>>>> Initializing touch resolver...");
 
