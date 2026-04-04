@@ -5,6 +5,11 @@
 #if !(defined(__ANDROID__) || defined(__WINDOWS__))
 #include <pwd.h>
 #include <unistd.h>
+#include <sys/stat.h>
+#endif
+
+#if defined(__APPLE__)
+#include <TargetConditionals.h>
 #endif
 
 #ifdef __EMSCRIPTEN__
@@ -33,18 +38,26 @@ int RunGameEngine(int argc, char** argv)
     }
     assert(homedir != NULL);
 
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+    userDirectory = std::string(homedir) + "/Documents/Claw/";
+    // Create the directory if it doesn't exist; iOS removes it automatically on uninstall
+    mkdir(userDirectory.c_str(), 0755);
+#else
     userDirectory = std::string(homedir) + "/.config/openclaw/";
+#endif
 
 #endif
 
     LOG("Looking for: " + userDirectory + "config.xml");
 
+#if !(defined(__APPLE__) && TARGET_OS_IPHONE)
     // Temporary hack - always prefer config in the same folder as binary to default config
     if (TryToFindFile("config.xml"))
     {
         // File was found in a working directory
         userDirectory = "";
     }
+#endif
 
     LOG("Expecting config.xml in path: " + userDirectory + "config.xml");
 
@@ -56,6 +69,14 @@ int RunGameEngine(int argc, char** argv)
     }
 
     g_pApp->GetGameConfig()->userDirectory = userDirectory;
+
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+    // On iOS, assets live in the same Claw folder as config.xml (Files app > On My iPhone > OpenClaw Engine Unofficial > Claw)
+    if (g_pApp->GetGameConfig()->assetsFolder.empty())
+    {
+        g_pApp->GetGameConfig()->assetsFolder = userDirectory;
+    }
+#endif
 
     std::string savesFilePath = g_pApp->GetGameConfig()->userDirectory + g_pApp->GetGameConfig()->savesFile;
     LOG("Loaded with:\n\tConfig File: " + userDirectory + "config.xml" + "\n\tSaves File: " + savesFilePath);
