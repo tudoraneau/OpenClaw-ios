@@ -379,6 +379,22 @@ void BaseGameApp::OnEvent(SDL_Event& event)
 void BaseGameApp::OnDisplayChange(int newWidth, int newHeight)
 {
     LOG("Display changed. New Width-Height: " + ToStr(newWidth) + "-" + ToStr(newHeight));
+
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+    // On iOS the window size changes when the device is rotated.
+    // Re-sync everything that depends on the window dimensions.
+    if (newWidth > 0 && newHeight > 0)
+    {
+        m_WindowSize.Set(newWidth, newHeight);
+        m_GameOptions.windowWidth  = newWidth;
+        m_GameOptions.windowHeight = newHeight;
+        HumanView* pView = GetHumanView();
+        if (pView)
+        {
+            pView->GetCamera()->SetSize(newWidth, newHeight);
+        }
+    }
+#endif
 }
 
 void BaseGameApp::VOnRestore()
@@ -790,9 +806,8 @@ bool BaseGameApp::InitializeDisplay(GameOptions& gameOptions)
     LOG(">>>>> Initializing display...");
 
 #if defined(__APPLE__) && TARGET_OS_IPHONE
-    // Lock to landscape before SDL_Init so the window is created in the correct
-    // orientation immediately, avoiding iOS rotation transaction conflicts.
-    SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
+    // Allow all orientations so the game scales correctly regardless of rotation.
+    SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight Portrait PortraitUpsideDown");
 #endif
 
     if (SDL_Init(SDL_INIT_TIMER | SDL_INIT_AUDIO | SDL_INIT_VIDEO) != 0)
@@ -801,14 +816,39 @@ bool BaseGameApp::InitializeDisplay(GameOptions& gameOptions)
         return false;
     }
 
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+    // On iOS the window must be fullscreen so it covers the entire screen.
+    // Create with 0x0 and let UIKit report the true size before we make the renderer.
+    m_pWindow = SDL_CreateWindow(VGetGameTitle(), SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
+        0, 0, SDL_WINDOW_FULLSCREEN);
+    // Pump events so UIKit finishes laying out the window before we create
+    // the Metal renderer; without this the drawable size can be reported as 0.
+    SDL_PumpEvents();
+#else
     m_pWindow = SDL_CreateWindow(VGetGameTitle(), SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
         gameOptions.windowWidth, gameOptions.windowHeight, SDL_WINDOW_SHOWN);
+#endif
     if (m_pWindow == NULL)
     {
         LOG_ERROR("Failed to create main window");
         return false;
     }
 
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+    {
+        // Override the config resolution with the actual device screen size so that the
+        // game's coordinate system matches the physical display and nothing falls off-screen.
+        int screenW = 0, screenH = 0;
+        SDL_GetWindowSize(m_pWindow, &screenW, &screenH);
+        if (screenW > 0 && screenH > 0)
+        {
+            m_GameOptions.windowWidth  = screenW;
+            m_GameOptions.windowHeight = screenH;
+            gameOptions.windowWidth    = screenW;
+            gameOptions.windowHeight   = screenH;
+        }
+    }
+#else
     if (gameOptions.isFullscreen)
     {
         SDL_SetWindowFullscreen(m_pWindow, SDL_WINDOW_FULLSCREEN);
@@ -819,6 +859,7 @@ bool BaseGameApp::InitializeDisplay(GameOptions& gameOptions)
         SDL_SetWindowFullscreen(m_pWindow, SDL_WINDOW_FULLSCREEN_DESKTOP);
         SDL_GetWindowSize(m_pWindow, &m_GameOptions.windowWidth, &m_GameOptions.windowHeight);
     }
+#endif
 
     m_WindowSize.Set(gameOptions.windowWidth, gameOptions.windowHeight);
 
