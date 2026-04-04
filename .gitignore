@@ -2,11 +2,18 @@ tags
 .vscode/
 # macOS/iOS/Xcode
 .DS_Store
-*.xcworkspace
-*.xcodeproj
+# Allow Xcode project and workspace files, but ignore user-specific and derived data
+!OpenClaw-iOS.xcodeproj/
+!OpenClaw-iOS.xcodeproj/project.pbxproj
+!OpenClaw-iOS.xcodeproj/xcshareddata/
+!OpenClaw-iOS.xcodeproj/xcshareddata/xcschemes/
+!OpenClaw-iOS.xcodeproj/xcshareddata/xcschemes/*
+!OpenClaw-iOS.xcodeproj/project.xcworkspace/
+!OpenClaw-iOS.xcodeproj/project.xcworkspace/*
+# Ignore user-specific data
+OpenClaw-iOS.xcodeproj/xcuserdata/
 *.xcuserstate
 *.xcuserdata/
-*.xcassets
 *.pbxuser
 *.mode1v3
 *.mode2v3
