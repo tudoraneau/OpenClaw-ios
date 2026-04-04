@@ -1,4 +1,8 @@
-
+// Modifications for iOS platform by Felix Tudoran (c) 2026
+// These changes apply only to the iOS adaptation.
+// Original code from the OpenClaw project: https://github.com/pjasicek/OpenClaw
+// The original project is licensed under GPL-3.0 license.
+// This file may be distributed under the same terms as the original project.
 
 /* this ALWAYS GENERATED file contains the RPC client stubs */
 
