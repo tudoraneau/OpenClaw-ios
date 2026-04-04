@@ -94,9 +94,37 @@ bool BaseGameLogic::Initialize()
     gameSaves.LoadFile();
     if (gameSaves.Error())
     {
-        LOG_ERROR("Error while loading " + savesFilePath
-             + ": " + std::string(gameSaves.ErrorDesc()));
-        return false;
+        // On first run the saves file won't exist yet - create it with defaults
+        std::ifstream checkFile(savesFilePath);
+        if (!checkFile.good())
+        {
+            LOG("Saves file not found at \"" + savesFilePath + "\" - creating default saves.");
+            static const char* pDefaultSaves =
+                "<GameSaves>"
+                  "<Level>"
+                    "<LevelNumber>1</LevelNumber>"
+                    "<LevelName>La Roca</LevelName>"
+                    "<Checkpoint>"
+                      "<CheckpointNumber>0</CheckpointNumber>"
+                      "<Score>0</Score>"
+                      "<Health>100</Health>"
+                      "<Lives>3</Lives>"
+                      "<BulletCount>10</BulletCount>"
+                      "<MagicCount>5</MagicCount>"
+                      "<DynamiteCount>3</DynamiteCount>"
+                    "</Checkpoint>"
+                  "</Level>"
+                "</GameSaves>";
+            gameSaves.Clear();
+            gameSaves.Parse(pDefaultSaves);
+            gameSaves.SaveFile(savesFilePath.c_str());
+        }
+        else
+        {
+            LOG_ERROR("Error while loading " + savesFilePath
+                 + ": " + std::string(gameSaves.ErrorDesc()));
+            return false;
+        }
     }
 
     if (!m_pGameSaveMgr->Initialize(gameSaves.RootElement()))

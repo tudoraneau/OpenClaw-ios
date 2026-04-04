@@ -23,6 +23,11 @@
 #include "BaseGameApp.h"
 
 #include <cctype>
+#include <fstream>
+
+#ifdef __APPLE__
+#include <TargetConditionals.h>
+#endif
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
@@ -570,6 +575,14 @@ bool BaseGameApp::LoadGameOptions(const char* inConfigFile)
     //-------------------------------------------------------------------------
     // Font
     //-------------------------------------------------------------------------
+    // On iOS, fonts are bundled with the app (SDL_GetBasePath()), not in the user Documents folder.
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+    char* pBundlePathForFonts = SDL_GetBasePath();
+    std::string fontPrefix = std::string(pBundlePathForFonts ? pBundlePathForFonts : "");
+    SDL_free(pBundlePathForFonts);
+#else
+    std::string fontPrefix = m_GameOptions.assetsFolder;
+#endif
     TiXmlElement* fontRootElem = configRoot->FirstChildElement("Font");
     if (fontRootElem)
     {
@@ -579,7 +592,7 @@ bool BaseGameApp::LoadGameOptions(const char* inConfigFile)
         {
             if (fontElem->GetText())
             {
-                std::string fontPath = m_GameOptions.assetsFolder + std::string(fontElem->GetText());
+                std::string fontPath = fontPrefix + std::string(fontElem->GetText());
                 m_GameOptions.fontNames.push_back(fontPath.c_str());
             }
         }
@@ -590,7 +603,7 @@ bool BaseGameApp::LoadGameOptions(const char* inConfigFile)
             consoleFontElem->Attribute("size", (int*)&m_GameOptions.consoleFontSize);
             if (const char* fontName = consoleFontElem->Attribute("font"))
             {
-                m_GameOptions.consoleFontName = m_GameOptions.assetsFolder + fontName;
+                m_GameOptions.consoleFontName = fontPrefix + fontName;
             }
         }
     }
@@ -634,9 +647,11 @@ bool BaseGameApp::LoadGameOptions(const char* inConfigFile)
             pConsoleRootElem->FirstChildElement("FontPath"));
 
         m_GameOptions.consoleConfig.backgroundImagePath =
-            m_GameOptions.assetsFolder + m_GameOptions.consoleConfig.backgroundImagePath;
+            fontPrefix + m_GameOptions.consoleConfig.backgroundImagePath;
+        if (m_GameOptions.consoleConfig.fontPath.empty())
+            m_GameOptions.consoleConfig.fontPath = "clacon.ttf";
         m_GameOptions.consoleConfig.fontPath =
-            m_GameOptions.assetsFolder + m_GameOptions.consoleConfig.fontPath;
+            fontPrefix + m_GameOptions.consoleConfig.fontPath;
     }
     else
     {
@@ -774,6 +789,12 @@ bool BaseGameApp::InitializeDisplay(GameOptions& gameOptions)
 {
     LOG(">>>>> Initializing display...");
 
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+    // Lock to landscape before SDL_Init so the window is created in the correct
+    // orientation immediately, avoiding iOS rotation transaction conflicts.
+    SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
+#endif
+
     if (SDL_Init(SDL_INIT_TIMER | SDL_INIT_AUDIO | SDL_INIT_VIDEO) != 0)
     {
         LOG_ERROR("Failed to initialize SDL2 library. Error: %s" + std::string(SDL_GetError()));
@@ -859,6 +880,31 @@ bool BaseGameApp::InitializeResources(GameOptions& gameOptions)
 
     std::string rezArchivePath = gameOptions.assetsFolder + gameOptions.rezArchive;
 
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+    // On iOS, ASSETS.ZIP is bundled with the app; CLAW.REZ must be provided by the user.
+    char* pBasePath = SDL_GetBasePath();
+    std::string customArchivePath = std::string(pBasePath ? pBasePath : "") + gameOptions.customArchive;
+    SDL_free(pBasePath);
+#else
+    std::string customArchivePath = gameOptions.assetsFolder + gameOptions.customArchive;
+#endif
+
+    {
+        std::ifstream rezCheck(rezArchivePath);
+        if (!rezCheck.good())
+        {
+            SDL_ShowSimpleMessageBox(
+                SDL_MESSAGEBOX_ERROR,
+                "Data Files Missing",
+                "Please place your legally obtained Claw data files (CLAW.REZ) in:\n\n"
+                "Files app > On My iPhone > OpenClaw Engine Unofficial > Claw\n\n"
+                "The app will now exit.",
+                m_pWindow);
+            LOG_ERROR("Game data file not found: " + rezArchivePath);
+            exit(0);
+        }
+    }
+
     IResourceFile* rezArchive = new ResourceRezArchive(rezArchivePath);
     std::shared_ptr<ResourceCache> m_pResourceCache { new ResourceCache(gameOptions.resourceCacheSize, rezArchive, ORIGINAL_RESOURCE) };
     if (!m_pResourceCache->Init())
@@ -876,8 +922,6 @@ bool BaseGameApp::InitializeResources(GameOptions& gameOptions)
     m_pResourceCache->RegisterLoader(WavResourceLoader::Create());
     m_pResourceCache->RegisterLoader(MidiResourceLoader::Create());
     m_pResourceCache->RegisterLoader(PcxResourceLoader::Create());
-
-    std::string customArchivePath = gameOptions.assetsFolder + gameOptions.customArchive;
 
     IResourceFile* pCustomArchive = new ResourceZipArchive(customArchivePath);
     std::shared_ptr<ResourceCache> pCustomCache{ new ResourceCache(50, pCustomArchive, CUSTOM_RESOURCE) };
@@ -1463,6 +1507,7 @@ TiXmlElement* CreateDefaultAssetsConfig()
     TiXmlElement* assets = new TiXmlElement("Assets");
 
     XML_ADD_TEXT_ELEMENT("RezArchive", "CLAW.REZ", assets);
+    XML_ADD_TEXT_ELEMENT("CustomArchive", "ASSETS.ZIP", assets);
     XML_ADD_TEXT_ELEMENT("ResourceCacheSize", "50", assets);
     XML_ADD_TEXT_ELEMENT("TempDir", ".", assets);
     XML_ADD_TEXT_ELEMENT("SavesFile", "SAVES.XML", assets);
@@ -1491,8 +1536,7 @@ TiXmlElement* pConsoleConfig = new TiXmlElement("Console");
         ToStr(defaultConfig.commandPromptOffsetY).c_str(), pConsoleConfig);
     XML_ADD_TEXT_ELEMENT("ConsoleAnimationSpeed",
         ToStr(defaultConfig.consoleAnimationSpeed).c_str(), pConsoleConfig);
-    XML_ADD_TEXT_ELEMENT("FontPath",
-        defaultConfig.fontPath.c_str(), pConsoleConfig);
+    XML_ADD_TEXT_ELEMENT("FontPath", "clacon.ttf", pConsoleConfig);
 
     TiXmlElement* pColorElem = new TiXmlElement("FontColor");
     pColorElem->SetAttribute("r", defaultConfig.fontColor.r);

@@ -1,0 +1,29 @@
+OpenClaw-iOS
+================================================================================
+
+OpenClaw-iOS is an open-source iOS port of the original Captain Claw (1997)
+reimplementation project, OpenClaw. It is a fork of the OpenClaw engine, with
+the goal of bringing the full Captain Claw experience to iOS devices while
+preserving the original gameplay as closely as possible within the constraints
+of a mobile platform. 
+
+The OpenClaw-ios project is not affiliated with the OpenClaw project.
+
+Captain Claw is a side-scrolling platformer developed by Monolith Productions.
+The game follows Captain Nathaniel Joseph Claw, a pirate cat, on his quest to
+collect treasures and defeat enemies across a variety of themed levels.
+The game features multiple levels, enemies, weapons, and classic platforming
+mechanics including running, jumping, sword fighting, and pistol combat.
+
+== Additional Necessary Files ==================================================
+
+OpenClaw-iOS requires the original Captain Claw game data files.
+You must provide: CLAW.REZ from the original game installation
+
+== Links =======================================================================
+
+For OpenClaw-iOS
+project: https://github.com/tudoraneau/OpenClaw-ios
+
+For OpenClaw
+project: https://github.com/pjasicek/OpenClaw
