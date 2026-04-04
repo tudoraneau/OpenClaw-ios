@@ -2,6 +2,8 @@
 
 /* this ALWAYS GENERATED file contains the RPC client stubs */
 
+#ifdef _WIN32
+
 
  /* File created by MIDL compiler version 7.00.0500 */
 /* at Fri Nov 23 13:34:56 2012
@@ -451,4 +453,6 @@ static const MIDL_STUB_DESC MidiRPC_StubDesc =
 
 
 #endif /* !defined(_M_IA64) && !defined(_M_AMD64)*/
+
+#endif /* _WIN32 */
 
