@@ -131,6 +131,7 @@
 		9C8057DB1B023EC8885D56C2 /* EventMgrImpl.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8E2E1AE70FC1B592C400B869 /* EventMgrImpl.cpp */; };
 		9D392060CA76B2931A97E02D /* ClawGameLogic.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 18ABCD4EBF600B6ADFAACB87 /* ClawGameLogic.cpp */; };
 		9E2B5623DBAF7B33F9498B14 /* TouchManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CB777645CE9C4A07ECBB7B03 /* TouchManager.cpp */; };
+		AA1234567890ABCDEF012345 /* VpadOverlay.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BB1234567890ABCDEF012345 /* VpadOverlay.cpp */; };
 		A02467694BFCF5BB3537AADE /* ActorFactory.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2BDAAC504B7615702F9CE45F /* ActorFactory.cpp */; };
 		A04040944BDA9FF13EC52535 /* PredefinedMoveComponent.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2AC108E5451F85367D3A9D3 /* PredefinedMoveComponent.cpp */; };
 		A15A43F33A1669F66CF2B177 /* ScoreScreenCommon.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9BB835E061B072BA7F00DA1F /* ScoreScreenCommon.cpp */; };
@@ -721,6 +722,8 @@
 		CA263CB64DD0B0938470AC78 /* PredefinedMoveComponent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PredefinedMoveComponent.h; sourceTree = "<group>"; };
 		CAB55EE591F545BE6203E68A /* PathElevatorComponent.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PathElevatorComponent.cpp; sourceTree = "<group>"; };
 		CB777645CE9C4A07ECBB7B03 /* TouchManager.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TouchManager.cpp; sourceTree = "<group>"; };
+		BB1234567890ABCDEF012345 /* VpadOverlay.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VpadOverlay.cpp; sourceTree = "<group>"; };
+		CC1234567890ABCDEF012345 /* VpadOverlay.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VpadOverlay.h; sourceTree = "<group>"; };
 		CEE98DE8C9B328DDBCB6776D /* PcxLoader.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PcxLoader.cpp; sourceTree = "<group>"; };
 		CF5FB181617B3BA000A4B30F /* b2FrictionJoint.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = b2FrictionJoint.h; sourceTree = "<group>"; };
 		CFB5521414CF1D76E9D44395 /* WwdFile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WwdFile.cpp; sourceTree = "<group>"; };
@@ -1528,6 +1531,8 @@
 				02EEBF80660CA932C46C1EDB /* TouchEvents.h */,
 				CB777645CE9C4A07ECBB7B03 /* TouchManager.cpp */,
 				643624768B0E85A235ECD155 /* TouchManager.h */,
+				BB1234567890ABCDEF012345 /* VpadOverlay.cpp */,
+				CC1234567890ABCDEF012345 /* VpadOverlay.h */,
 				342F2E256A51CC8813DB51E1 /* TouchRecognizers */,
 			);
 			path = Touch;
@@ -2099,6 +2104,7 @@
 				A15A43F33A1669F66CF2B177 /* ScoreScreenCommon.cpp in Sources */,
 				460E938A8E91F02FC45719A2 /* ScoreScreenProcesses.cpp in Sources */,
 				9E2B5623DBAF7B33F9498B14 /* TouchManager.cpp in Sources */,
+				AA1234567890ABCDEF012345 /* VpadOverlay.cpp in Sources */,
 				268FB663F5124ACFA277826D /* AbstractRecognizer.cpp in Sources */,
 				51AEF862B610C8DCEA3C10D0 /* JoystickRecognizer.cpp in Sources */,
 				362A1526331F9B2F83C5D8BE /* PressRecognizer.cpp in Sources */,

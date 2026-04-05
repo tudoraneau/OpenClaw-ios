@@ -1,3 +1,9 @@
+// Modifications for iOS platform by Felix Tudoran (c) 2026
+// These changes apply only to the iOS adaptation.
+// Original code from the OpenClaw project: https://github.com/pjasicek/OpenClaw
+// The original project is licensed under GPL-3.0 license.
+// This file may be distributed under the same terms as the original project.
+
 #include "../Resource/ResourceCache.h"
 #include "../Audio/Audio.h"
 #include "../Events/EventMgr.h"
@@ -27,6 +33,10 @@
 
 #ifdef __APPLE__
 #include <TargetConditionals.h>
+#endif
+
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+#include "../UserInterface/Touch/VpadOverlay.h"
 #endif
 
 #ifdef __EMSCRIPTEN__
@@ -358,6 +368,20 @@ void BaseGameApp::OnEvent(SDL_Event& event)
         case SDL_FINGERDOWN:
         case SDL_FINGERMOTION:
         {
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+            {
+                bool consumed = false;
+                switch (event.type) {
+                    case SDL_FINGERDOWN:
+                        consumed = VPadHandleFingerDown(&event.tfinger, m_pWindow); break;
+                    case SDL_FINGERMOTION:
+                        consumed = VPadHandleFingerMotion(&event.tfinger, m_pWindow); break;
+                    case SDL_FINGERUP:
+                        consumed = VPadHandleFingerUp(&event.tfinger); break;
+                }
+                if (consumed) break;
+            }
+#endif
             if (m_pTouchManager) {
                 switch (event.type) {
                     case SDL_FINGERUP:
@@ -1023,6 +1047,9 @@ bool BaseGameApp::InitializeLocalization(GameOptions& gameOptions)
 bool BaseGameApp::InitializeTouchManager(GameOptions& gameOptions)
 {
     auto& touchScreenConfig = GetControlOptions()->touchScreen;
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+    VPadInit();
+#endif
     if (touchScreenConfig.enable) {
         SDL_LogInfo(SDL_LOG_CATEGORY_APPLICATION, ">>>>> Initializing touch resolver...");
 
