@@ -1,3 +1,9 @@
+// Modifications for iOS platform by Felix Tudoran (c) 2026
+// These changes apply only to the iOS adaptation.
+// Original code from the OpenClaw project: https://github.com/pjasicek/OpenClaw
+// The original project is licensed under GPL-3.0 license.
+// This file may be distributed under the same terms as the original project.
+
 #include "../Resource/ResourceCache.h"
 #include "../Audio/Audio.h"
 #include "../Events/EventMgr.h"
@@ -31,6 +37,7 @@
 
 #if defined(__APPLE__) && TARGET_OS_IPHONE
 #include "../UserInterface/Touch/VpadOverlay.h"
+#include "../UserInterface/Touch/GamepadController.h"
 #endif
 
 #ifdef __EMSCRIPTEN__
@@ -221,6 +228,12 @@ void BaseGameApp::StepLoop() {
         }
         consecutiveLagSpikes = 0;
 
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+        // Poll Bluetooth / MFi controllers and inject key events before the
+        // main event loop drains the queue so input is processed this frame.
+        GamepadPoll();
+#endif
+
         // Handle all input events
         while (SDL_PollEvent(&event))
         {
@@ -363,6 +376,7 @@ void BaseGameApp::OnEvent(SDL_Event& event)
         case SDL_FINGERMOTION:
         {
 #if defined(__APPLE__) && TARGET_OS_IPHONE
+            if (!GamepadIsConnected())
             {
                 bool consumed = false;
                 switch (event.type) {
@@ -833,6 +847,10 @@ bool BaseGameApp::InitializeDisplay(GameOptions& gameOptions)
         LOG_ERROR("Failed to initialize SDL2 library. Error: %s" + std::string(SDL_GetError()));
         return false;
     }
+
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+    GamepadInit();
+#endif
 
 #if defined(__APPLE__) && TARGET_OS_IPHONE
     // On iOS the window must be fullscreen so it covers the entire screen.

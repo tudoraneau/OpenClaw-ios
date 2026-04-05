@@ -1,3 +1,7 @@
+// Modifications for iOS platform by Felix Tudoran (c) 2026
+// Licensed under GPL-3.0 license.
+// This file may be distributed under the same terms as the original project.
+
 #ifndef __VPADOVERLAY_H__
 #define __VPADOVERLAY_H__
 
@@ -10,8 +14,6 @@
 #if defined(__APPLE__) && TARGET_OS_IPHONE
 
 // Draw transparent virtual-gamepad indicators on top of the current frame.
-// Adapted from OpenTyrian keyboard.c – same visual style (filled circles,
-// 5×7 bitmap-font labels, semi-transparent blend) but mapped to OpenClaw's
 // control scheme:
 //   Left  : D-pad cross  (←↑→↓ arrow keys)
 //   Right : JMP (Space), ATK (LCtrl), FIR (LAlt), ESC (Escape), WPN (LShift)

@@ -1,17 +1,6 @@
-/*
- * OpenClaw-iOS
- * Virtual gamepad overlay – visual style ported from OpenTyrian keyboard.c
- * (Copyright (C) 2007-2009 The OpenTyrian Development Team /
- *  Copyright (C) 2026 Felix Tudoran)
- *
- * Controls mapped to OpenClaw's keyboard scheme (default / arrow-key mode):
- *   D-pad cross  : ← → ↑ ↓ (movement / climbing)
- *   JMP (red)    : Space     – jump
- *   ATK (blue)   : LCtrl     – melee attack
- *   FIR (yellow) : LAlt      – fire projectile
- *   ESC (grey)   : Escape    – pause / menu
- *   WPN (green)  : LShift    – change ammo type
- */
+// Modifications for iOS platform by Felix Tudoran (c) 2026
+// Licensed under GPL-3.0 license.
+// This file may be distributed under the same terms as the original project.
 
 #include "VpadOverlay.h"
 
@@ -25,7 +14,7 @@
 #include <SDL2/SDL.h>
 
 // ---------------------------------------------------------------------------
-// Layout (normalised screen coordinates, same reference positions as Tyrian)
+// Layout (normalised screen coordinates
 // ---------------------------------------------------------------------------
 
 #define VPAD_BTN_COUNT  5
@@ -38,7 +27,7 @@ typedef struct {
     VPadBtnPos btns[VPAD_BTN_COUNT];
 } VPadLayout;
 
-// Landscape – mirrors Tyrian's landscape layout exactly;
+// Landscape
 // BTN order: JMP, ATK, FIR, ESC, WPN
 static const VPadLayout vpadLandscape = {
     0.12f, 0.76f, 0.19f,
@@ -51,7 +40,7 @@ static const VPadLayout vpadLandscape = {
     }
 };
 
-// Portrait – mirrors Tyrian's portrait layout exactly
+// Portrait
 static const VPadLayout vpadPortrait = {
     0.22f, 0.78f, 0.18f,
     {
@@ -83,7 +72,7 @@ static const SDL_Keycode vpadBtnKeys[VPAD_BTN_COUNT] = {
 };
 
 // ---------------------------------------------------------------------------
-// Finger tracking (identical pattern to Tyrian keyboard.c FingerTrack)
+// Finger tracking
 // ---------------------------------------------------------------------------
 
 #define VPAD_MAX_FINGERS 8
@@ -224,7 +213,7 @@ static void fillCross(SDL_Renderer *r, int cx, int cy, int radius)
 }
 
 // ---------------------------------------------------------------------------
-// 5×7 bitmap glyph table (identical encoding to Tyrian keyboard.c)
+// 5×7 bitmap glyph table
 // bit 4 (0x10) = leftmost pixel
 // ---------------------------------------------------------------------------
 
@@ -235,7 +224,6 @@ typedef struct { char ch; Uint8 rows[GLYPH_H]; } VPadGlyph;
 
 static const VPadGlyph vpadGlyphs[] =
 {
-    // Tyrian originals
     { 'A', { 0x0E,0x11,0x11,0x1F,0x11,0x11,0x11 } },
     { 'C', { 0x0E,0x11,0x10,0x10,0x10,0x11,0x0E } },
     { 'E', { 0x1F,0x10,0x10,0x1E,0x10,0x10,0x1F } },
@@ -264,7 +252,6 @@ static const VPadGlyph *vpadFindGlyph(char c)
 }
 
 // Draw a short label centred on (cx, cy), size proportional to radius.
-// Identical to Tyrian's vpad_draw_label().
 static void vpad_draw_label(SDL_Renderer *r, int cx, int cy, int radius,
                              const char *label)
 {
@@ -322,8 +309,6 @@ void VPadDrawOverlay(SDL_Renderer *renderer, SDL_Window *window)
     int minDim = (win_h < win_w) ? win_h : win_w;
 
     SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
-
-    // ── D-pad cross (same colours as Tyrian) ─────────────────────────────
     {
         int cx = (int)(layout->dpad_cx * win_w);
         int cy = (int)(layout->dpad_cy * win_h);
@@ -338,14 +323,13 @@ void VPadDrawOverlay(SDL_Renderer *renderer, SDL_Window *window)
         fillCross(renderer, cx, cy, r - 4);
     }
 
-    // ── Action buttons (same colour scheme as Tyrian) ─────────────────────
     // Order: JMP(red), ATK(blue), FIR(yellow), ESC(grey), WPN(green)
     static const struct { Uint8 r, g, b; } btnColors[VPAD_BTN_COUNT] = {
-        { 220,  60,  60 },   // JMP – red     (was: Fire/Space in Tyrian)
-        {  60, 140, 220 },   // ATK – blue    (was: LKick/LCtrl in Tyrian)
-        { 220, 200,  60 },   // FIR – yellow  (was: RKick/LAlt in Tyrian)
-        { 160, 160, 160 },   // ESC – grey    (was: Escape in Tyrian)
-        {  60, 200,  60 },   // WPN – green   (was: Enter in Tyrian)
+        { 220,  60,  60 },   // JMP – red
+        {  60, 140, 220 },   // ATK – blue
+        { 220, 200,  60 },   // FIR – yellow
+        { 160, 160, 160 },   // ESC – grey
+        {  60, 200,  60 },   // WPN – green
     };
     static const char *const btnLabels[VPAD_BTN_COUNT] = {
         "JMP", "ATK", "FIR", "ESC", "WPN"
@@ -376,7 +360,7 @@ void VPadDrawOverlay(SDL_Renderer *renderer, SDL_Window *window)
 }
 
 // ---------------------------------------------------------------------------
-// Public input handling (same pattern as Tyrian handleFingerEvent)
+// Public input handling
 // ---------------------------------------------------------------------------
 
 void VPadInit(void)

@@ -1,6 +1,13 @@
+// Modifications for iOS platform by Felix Tudoran (c) 2026
+// These changes apply only to the iOS adaptation.
+// Original code from the OpenClaw project: https://github.com/pjasicek/OpenClaw
+// The original project is licensed under GPL-3.0 license.
+// This file may be distributed under the same terms as the original project.
+
 #include "HumanView.h"
 #include "../GameApp/BaseGameApp.h"
 #include "Touch/VpadOverlay.h"
+#include "Touch/GamepadController.h"
 #include "../GameApp/BaseGameLogic.h"
 #include "../Events/EventMgr.h"
 #include "../Events/Events.h"
@@ -105,7 +112,8 @@ void HumanView::VOnRender(uint32 msDiff)
         if (!m_bPostponeRenderPresent)
         {
 #if defined(__APPLE__) && TARGET_OS_IPHONE
-            VPadDrawOverlay(renderer, g_pApp->GetWindow());
+            if (!GamepadIsConnected())
+                VPadDrawOverlay(renderer, g_pApp->GetWindow());
 #endif
             SDL_RenderPresent(renderer);
         }

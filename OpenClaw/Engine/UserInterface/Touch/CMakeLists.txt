@@ -9,6 +9,9 @@ target_sources(openclaw
 
     ${CMAKE_CURRENT_SOURCE_DIR}/VpadOverlay.h
     ${CMAKE_CURRENT_SOURCE_DIR}/VpadOverlay.cpp
+
+    ${CMAKE_CURRENT_SOURCE_DIR}/GamepadController.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/GamepadController.cpp
 )
 
 add_subdirectory(TouchRecognizers)
