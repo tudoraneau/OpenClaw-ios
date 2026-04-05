@@ -1,0 +1,61 @@
+diff --git a/Xcode/SDL_ttf.xcodeproj/project.pbxproj b/Xcode/SDL_ttf.xcodeproj/project.pbxproj
+index be2024b..f7cabeb 100644
+--- a/Xcode/SDL_ttf.xcodeproj/project.pbxproj
++++ b/Xcode/SDL_ttf.xcodeproj/project.pbxproj
+@@ -1060,13 +1060,15 @@
+ 				GCC_SYMBOLS_PRIVATE_EXTERN = YES;
+ 				HEADER_SEARCH_PATHS = "\"$(SRCROOT)/$(PLATFORM)/SDL2.framework/Headers\"";
+ 				INFOPLIST_FILE = "Info-Framework.plist";
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				ONLY_ACTIVE_ARCH = YES;
+ 				PLATFORM = "";
+ 				"PLATFORM[sdk=appletvos*]" = tvOS;
++				"PLATFORM[sdk=appletvsimulator*]" = tvOS;
+ 				"PLATFORM[sdk=iphoneos*]" = iOS;
++				"PLATFORM[sdk=iphonesimulator*]" = iOS;
+ 				"PLATFORM[sdk=macosx*]" = macOS;
+ 				PRODUCT_BUNDLE_IDENTIFIER = "org.libsdl.SDL2-ttf";
+ 				PRODUCT_NAME = SDL2_ttf;
+@@ -1099,12 +1101,14 @@
+ 				GCC_SYMBOLS_PRIVATE_EXTERN = YES;
+ 				HEADER_SEARCH_PATHS = "\"$(SRCROOT)/$(PLATFORM)/SDL2.framework/Headers\"";
+ 				INFOPLIST_FILE = "Info-Framework.plist";
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				PLATFORM = "";
+ 				"PLATFORM[sdk=appletvos*]" = tvOS;
++				"PLATFORM[sdk=appletvsimulator*]" = tvOS;
+ 				"PLATFORM[sdk=iphoneos*]" = iOS;
++				"PLATFORM[sdk=iphonesimulator*]" = iOS;
+ 				"PLATFORM[sdk=macosx*]" = macOS;
+ 				PRODUCT_BUNDLE_IDENTIFIER = "org.libsdl.SDL2-ttf";
+ 				PRODUCT_NAME = SDL2_ttf;
+diff --git a/Xcode/showfont/showfont.xcodeproj/project.pbxproj b/Xcode/showfont/showfont.xcodeproj/project.pbxproj
+index bc0e191..b603a56 100644
+--- a/Xcode/showfont/showfont.xcodeproj/project.pbxproj
++++ b/Xcode/showfont/showfont.xcodeproj/project.pbxproj
+@@ -419,7 +419,9 @@
+ 				ONLY_ACTIVE_ARCH = YES;
+ 				PLATFORM = "";
+ 				"PLATFORM[sdk=appletvos*]" = tvOS;
++				"PLATFORM[sdk=appletvsimulator*]" = tvOS;
+ 				"PLATFORM[sdk=iphoneos*]" = iOS;
++				"PLATFORM[sdk=iphonesimulator*]" = iOS;
+ 				"PLATFORM[sdk=macosx*]" = macOS;
+ 				TVOS_DEPLOYMENT_TARGET = 9.0;
+ 			};
+@@ -436,7 +438,9 @@
+ 				MACOSX_DEPLOYMENT_TARGET = 10.6;
+ 				PLATFORM = "";
+ 				"PLATFORM[sdk=appletvos*]" = tvOS;
++				"PLATFORM[sdk=appletvsimulator*]" = tvOS;
+ 				"PLATFORM[sdk=iphoneos*]" = iOS;
++				"PLATFORM[sdk=iphonesimulator*]" = iOS;
+ 				"PLATFORM[sdk=macosx*]" = macOS;
+ 				TVOS_DEPLOYMENT_TARGET = 9.0;
+ 			};

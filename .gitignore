@@ -103,3 +103,6 @@ Build_Release/SAVES_test.XML
 # Ignore IDE and editor folders
 .vs/
 .idea/
+
+# Ignore Frameworks directory
+Frameworks/
