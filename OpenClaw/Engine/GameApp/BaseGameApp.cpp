@@ -37,6 +37,7 @@
 
 #if defined(__APPLE__) && TARGET_OS_IPHONE
 #include "../UserInterface/Touch/VpadOverlay.h"
+#include "../UserInterface/Touch/GamepadController.h"
 #endif
 
 #ifdef __EMSCRIPTEN__
@@ -227,6 +228,12 @@ void BaseGameApp::StepLoop() {
         }
         consecutiveLagSpikes = 0;
 
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+        // Poll Bluetooth / MFi controllers and inject key events before the
+        // main event loop drains the queue so input is processed this frame.
+        GamepadPoll();
+#endif
+
         // Handle all input events
         while (SDL_PollEvent(&event))
         {
@@ -369,6 +376,7 @@ void BaseGameApp::OnEvent(SDL_Event& event)
         case SDL_FINGERMOTION:
         {
 #if defined(__APPLE__) && TARGET_OS_IPHONE
+            if (!GamepadIsConnected())
             {
                 bool consumed = false;
                 switch (event.type) {
@@ -839,6 +847,10 @@ bool BaseGameApp::InitializeDisplay(GameOptions& gameOptions)
         LOG_ERROR("Failed to initialize SDL2 library. Error: %s" + std::string(SDL_GetError()));
         return false;
     }
+
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+    GamepadInit();
+#endif
 
 #if defined(__APPLE__) && TARGET_OS_IPHONE
     // On iOS the window must be fullscreen so it covers the entire screen.

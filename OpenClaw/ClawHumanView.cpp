@@ -1,15 +1,31 @@
+// Modifications for iOS platform by Felix Tudoran (c) 2026
+// These changes apply only to the iOS adaptation.
+// Original code from the OpenClaw project: https://github.com/pjasicek/OpenClaw
+// The original project is licensed under GPL-3.0 license.
+// This file may be distributed under the same terms as the original project.
+
 #include "ClawHumanView.h"
 #include "ClawGameLogic.h"
 #include "ActorController.h"
 #include "Engine/UserInterface/GameHUD.h"
 #include "Engine/Resource/Loaders/XmlLoader.h"
+#include <SDL2/SDL_ttf.h>
+#ifdef __APPLE__
+#include <TargetConditionals.h>
+#endif
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+#include "Engine/UserInterface/Touch/GamepadController.h"
+#endif
 
 //---------------------------------------------------------------------------------------------------------------------
 // ClawHumanView
 //---------------------------------------------------------------------------------------------------------------------
 
 ClawHumanView::ClawHumanView(SDL_Renderer* renderer)
-    : HumanView(renderer)
+    : HumanView(renderer),
+      m_pStartupNotifTexture(NULL),
+      m_startupNotifRemainingMs(0),
+      m_prevGamepadConnected(false)
 {
     RegisterAllDelegates();
 
@@ -29,6 +45,44 @@ ClawHumanView::ClawHumanView(SDL_Renderer* renderer)
 ClawHumanView::~ClawHumanView()
 {
     RemoveAllDelegates();
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+    SDL_DestroyTexture(m_pStartupNotifTexture);
+#endif
+}
+
+void ClawHumanView::VOnRender(uint32 msDiff)
+{
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+    if (m_pStartupNotifTexture && m_startupNotifRemainingMs > 0)
+    {
+        SetPostponeRenderPresent(true);
+        HumanView::VOnRender(msDiff);
+        SetPostponeRenderPresent(false);
+
+        SDL_Renderer* renderer = g_pApp->GetRenderer();
+        Point scale = g_pApp->GetScale();
+        Point windowSize = g_pApp->GetWindowSize();
+
+        SDL_Rect textRect;
+        SDL_QueryTexture(m_pStartupNotifTexture, NULL, NULL, &textRect.w, &textRect.h);
+
+        int logicalW = (int)(windowSize.x / scale.x);
+        int logicalH = (int)(windowSize.y / scale.y);
+        textRect.x = (logicalW - textRect.w) / 2;
+        textRect.y = (logicalH - textRect.h) / 2;
+
+        SDL_Rect bgRect = { textRect.x - 6, textRect.y - 4, textRect.w + 12, textRect.h + 8 };
+        SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 180);
+        SDL_RenderFillRect(renderer, &bgRect);
+        SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_NONE);
+        SDL_RenderCopy(renderer, m_pStartupNotifTexture, NULL, &textRect);
+
+        SDL_RenderPresent(renderer);
+        return;
+    }
+#endif
+    HumanView::VOnRender(msDiff);
 }
 
 bool ClawHumanView::VOnEvent(SDL_Event& event)
@@ -46,6 +100,49 @@ void ClawHumanView::VOnUpdate(uint32 msDiff)
 {
     // Update engine, then game specific stuff
     HumanView::VOnUpdate(msDiff);
+
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+    {
+        bool connected = GamepadIsConnected();
+        if (connected && !m_prevGamepadConnected)
+        {
+            // Gamepad just connected (or first frame after BT reconnects).
+            // Create the notification overlay at a larger font size.
+            SDL_DestroyTexture(m_pStartupNotifTexture);
+            m_pStartupNotifTexture = NULL;
+
+            const std::string& fontPath = g_pApp->GetGameConfig()->consoleFontName;
+            TTF_Font* pBigFont = TTF_OpenFont(fontPath.c_str(), 36);
+            if (pBigFont)
+            {
+                SDL_Surface* pSurface = TTF_RenderText_Blended(
+                    pBigFont,
+                    "Gamepad Connected. On-screen controls disabled",
+                    { 255, 255, 0, 255 });
+                if (pSurface)
+                {
+                    m_pStartupNotifTexture = SDL_CreateTextureFromSurface(g_pApp->GetRenderer(), pSurface);
+                    SDL_FreeSurface(pSurface);
+                }
+                TTF_CloseFont(pBigFont);
+            }
+            m_startupNotifRemainingMs = 4000;
+        }
+        m_prevGamepadConnected = connected;
+
+        if (m_startupNotifRemainingMs > 0)
+        {
+            m_startupNotifRemainingMs -= (int)msDiff;
+            if (m_startupNotifRemainingMs <= 0)
+            {
+                m_startupNotifRemainingMs = 0;
+                SDL_DestroyTexture(m_pStartupNotifTexture);
+                m_pStartupNotifTexture = NULL;
+            }
+        }
+        // No separate HUD path needed; overlay works at any game state.
+    }
+#endif
 
     // Actor controller has higher priority
     if (m_pActorController)

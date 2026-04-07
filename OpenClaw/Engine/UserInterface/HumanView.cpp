@@ -7,6 +7,7 @@
 #include "HumanView.h"
 #include "../GameApp/BaseGameApp.h"
 #include "Touch/VpadOverlay.h"
+#include "Touch/GamepadController.h"
 #include "../GameApp/BaseGameLogic.h"
 #include "../Events/EventMgr.h"
 #include "../Events/Events.h"
@@ -111,7 +112,8 @@ void HumanView::VOnRender(uint32 msDiff)
         if (!m_bPostponeRenderPresent)
         {
 #if defined(__APPLE__) && TARGET_OS_IPHONE
-            VPadDrawOverlay(renderer, g_pApp->GetWindow());
+            if (!GamepadIsConnected())
+                VPadDrawOverlay(renderer, g_pApp->GetWindow());
 #endif
             SDL_RenderPresent(renderer);
         }
