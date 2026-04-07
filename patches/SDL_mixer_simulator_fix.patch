@@ -1,0 +1,310 @@
+diff --git a/Xcode/FLAC/FLAC.xcodeproj/project.pbxproj b/Xcode/FLAC/FLAC.xcodeproj/project.pbxproj
+index c805115c..b4c4fc92 100644
+--- a/Xcode/FLAC/FLAC.xcodeproj/project.pbxproj
++++ b/Xcode/FLAC/FLAC.xcodeproj/project.pbxproj
+@@ -353,7 +353,7 @@
+ 					"\"$(SRCROOT)/../../external/flac/include\"",
+ 					"\"$(SRCROOT)/../../external/flac/src/libFLAC/include\"",
+ 				);
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+@@ -418,7 +418,7 @@
+ 					"\"$(SRCROOT)/../../external/flac/include\"",
+ 					"\"$(SRCROOT)/../../external/flac/src/libFLAC/include\"",
+ 				);
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+diff --git a/Xcode/SDL_mixer.xcodeproj/project.pbxproj b/Xcode/SDL_mixer.xcodeproj/project.pbxproj
+index 2abf3a91..5d5d4c68 100644
+--- a/Xcode/SDL_mixer.xcodeproj/project.pbxproj
++++ b/Xcode/SDL_mixer.xcodeproj/project.pbxproj
+@@ -862,7 +862,7 @@
+ 				GCC_WARN_UNDECLARED_SELECTOR = YES;
+ 				HEADER_SEARCH_PATHS = "\"$(SRCROOT)/$(PLATFORM)/SDL2.framework/Headers\"";
+ 				INFOPLIST_FILE = "Info-Framework.plist";
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				LD_RUNPATH_SEARCH_PATHS = (
+ 					"$(inherited)",
+ 					"@executable_path/Frameworks",
+@@ -871,7 +871,9 @@
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				PLATFORM = "";
+ 				"PLATFORM[sdk=appletvos*]" = tvOS;
++				"PLATFORM[sdk=appletvsimulator*]" = tvOS;
+ 				"PLATFORM[sdk=iphoneos*]" = iOS;
++				"PLATFORM[sdk=iphonesimulator*]" = iOS;
+ 				"PLATFORM[sdk=macosx*]" = macOS;
+ 				PRODUCT_BUNDLE_IDENTIFIER = "org.libsdl.SDL2-mixer";
+ 				PRODUCT_NAME = SDL2_mixer;
+@@ -912,7 +914,7 @@
+ 				GCC_WARN_UNDECLARED_SELECTOR = YES;
+ 				HEADER_SEARCH_PATHS = "\"$(SRCROOT)/$(PLATFORM)/SDL2.framework/Headers\"";
+ 				INFOPLIST_FILE = "Info-Framework.plist";
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				LD_RUNPATH_SEARCH_PATHS = (
+ 					"$(inherited)",
+ 					"@executable_path/Frameworks",
+@@ -922,7 +924,9 @@
+ 				ONLY_ACTIVE_ARCH = YES;
+ 				PLATFORM = "";
+ 				"PLATFORM[sdk=appletvos*]" = tvOS;
++				"PLATFORM[sdk=appletvsimulator*]" = tvOS;
+ 				"PLATFORM[sdk=iphoneos*]" = iOS;
++				"PLATFORM[sdk=iphonesimulator*]" = iOS;
+ 				"PLATFORM[sdk=macosx*]" = macOS;
+ 				PRODUCT_BUNDLE_IDENTIFIER = "org.libsdl.SDL2-mixer";
+ 				PRODUCT_NAME = SDL2_mixer;
+diff --git a/Xcode/gme/gme.xcodeproj/project.pbxproj b/Xcode/gme/gme.xcodeproj/project.pbxproj
+index b1f25373..37422a1d 100644
+--- a/Xcode/gme/gme.xcodeproj/project.pbxproj
++++ b/Xcode/gme/gme.xcodeproj/project.pbxproj
+@@ -462,7 +462,7 @@
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+ 				HEADER_SEARCH_PATHS = "\"$(SRCROOT)/../../external/libgme\"";
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+@@ -529,7 +529,7 @@
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+ 				HEADER_SEARCH_PATHS = "\"$(SRCROOT)/../../external/libgme\"";
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+diff --git a/Xcode/mpg123/mpg123.xcodeproj/project.pbxproj b/Xcode/mpg123/mpg123.xcodeproj/project.pbxproj
+index 08a9716b..45a2304d 100644
+--- a/Xcode/mpg123/mpg123.xcodeproj/project.pbxproj
++++ b/Xcode/mpg123/mpg123.xcodeproj/project.pbxproj
+@@ -494,7 +494,7 @@
+ 					"\"$(SRCROOT)/../../external/mpg123/src/compat\"",
+ 					"\"$(SRCROOT)/../../external/mpg123/src/libmpg123\"",
+ 				);
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+@@ -562,7 +562,7 @@
+ 					"\"$(SRCROOT)/../../external/mpg123/src/compat\"",
+ 					"\"$(SRCROOT)/../../external/mpg123/src/libmpg123\"",
+ 				);
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+diff --git a/Xcode/ogg/ogg.xcodeproj/project.pbxproj b/Xcode/ogg/ogg.xcodeproj/project.pbxproj
+index f72824f5..e8beff05 100644
+--- a/Xcode/ogg/ogg.xcodeproj/project.pbxproj
++++ b/Xcode/ogg/ogg.xcodeproj/project.pbxproj
+@@ -219,7 +219,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+@@ -278,7 +278,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+diff --git a/Xcode/opus/opus.xcodeproj/project.pbxproj b/Xcode/opus/opus.xcodeproj/project.pbxproj
+index a7e99fd3..84520d4f 100644
+--- a/Xcode/opus/opus.xcodeproj/project.pbxproj
++++ b/Xcode/opus/opus.xcodeproj/project.pbxproj
+@@ -939,7 +939,7 @@
+ 					"\"$(SRCROOT)/../../external/opus/silk/float\"",
+ 					"\"$(SRCROOT)/../../external/opus/silk/fixed\"",
+ 				);
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+@@ -1010,7 +1010,7 @@
+ 					"\"$(SRCROOT)/../../external/opus/silk/float\"",
+ 					"\"$(SRCROOT)/../../external/opus/silk/fixed\"",
+ 				);
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+diff --git a/Xcode/playmus/playmus.xcodeproj/project.pbxproj b/Xcode/playmus/playmus.xcodeproj/project.pbxproj
+index b0667e06..2ea8750d 100644
+--- a/Xcode/playmus/playmus.xcodeproj/project.pbxproj
++++ b/Xcode/playmus/playmus.xcodeproj/project.pbxproj
+@@ -581,12 +581,14 @@
+ 					"\"$(SRCROOT)/../../include\"",
+ 					"\"$(SRCROOT)/../$(PLATFORM)/SDL2.framework/Headers\"",
+ 				);
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				ONLY_ACTIVE_ARCH = YES;
+ 				PLATFORM = "";
+ 				"PLATFORM[sdk=appletvos*]" = tvOS;
++				"PLATFORM[sdk=appletvsimulator*]" = tvOS;
+ 				"PLATFORM[sdk=iphoneos*]" = iOS;
++				"PLATFORM[sdk=iphonesimulator*]" = iOS;
+ 				"PLATFORM[sdk=macosx*]" = macOS;
+ 				TVOS_DEPLOYMENT_TARGET = 9.0;
+ 			};
+@@ -602,11 +604,13 @@
+ 					"\"$(SRCROOT)/../../include\"",
+ 					"\"$(SRCROOT)/../$(PLATFORM)/SDL2.framework/Headers\"",
+ 				);
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				PLATFORM = "";
+ 				"PLATFORM[sdk=appletvos*]" = tvOS;
++				"PLATFORM[sdk=appletvsimulator*]" = tvOS;
+ 				"PLATFORM[sdk=iphoneos*]" = iOS;
++				"PLATFORM[sdk=iphonesimulator*]" = iOS;
+ 				"PLATFORM[sdk=macosx*]" = macOS;
+ 				TVOS_DEPLOYMENT_TARGET = 9.0;
+ 			};
+diff --git a/Xcode/playwave/playwave.xcodeproj/project.pbxproj b/Xcode/playwave/playwave.xcodeproj/project.pbxproj
+index a8010720..d0131b65 100644
+--- a/Xcode/playwave/playwave.xcodeproj/project.pbxproj
++++ b/Xcode/playwave/playwave.xcodeproj/project.pbxproj
+@@ -581,12 +581,14 @@
+ 					"\"$(SRCROOT)/../../include\"",
+ 					"\"$(SRCROOT)/../$(PLATFORM)/SDL2.framework/Headers\"",
+ 				);
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				ONLY_ACTIVE_ARCH = YES;
+ 				PLATFORM = "";
+ 				"PLATFORM[sdk=appletvos*]" = tvOS;
++				"PLATFORM[sdk=appletvsimulator*]" = tvOS;
+ 				"PLATFORM[sdk=iphoneos*]" = iOS;
++				"PLATFORM[sdk=iphonesimulator*]" = iOS;
+ 				"PLATFORM[sdk=macosx*]" = macOS;
+ 				TVOS_DEPLOYMENT_TARGET = 9.0;
+ 			};
+@@ -602,11 +604,13 @@
+ 					"\"$(SRCROOT)/../../include\"",
+ 					"\"$(SRCROOT)/../$(PLATFORM)/SDL2.framework/Headers\"",
+ 				);
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				PLATFORM = "";
+ 				"PLATFORM[sdk=appletvos*]" = tvOS;
++				"PLATFORM[sdk=appletvsimulator*]" = tvOS;
+ 				"PLATFORM[sdk=iphoneos*]" = iOS;
++				"PLATFORM[sdk=iphonesimulator*]" = iOS;
+ 				"PLATFORM[sdk=macosx*]" = macOS;
+ 				TVOS_DEPLOYMENT_TARGET = 9.0;
+ 			};
+diff --git a/Xcode/tremor/tremor.xcodeproj/project.pbxproj b/Xcode/tremor/tremor.xcodeproj/project.pbxproj
+index 9776edac..f651933b 100644
+--- a/Xcode/tremor/tremor.xcodeproj/project.pbxproj
++++ b/Xcode/tremor/tremor.xcodeproj/project.pbxproj
+@@ -312,7 +312,7 @@
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+ 				HEADER_SEARCH_PATHS = "\"$(SRCROOT)\"";
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+@@ -374,7 +374,7 @@
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+ 				HEADER_SEARCH_PATHS = "\"$(SRCROOT)\"";
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+diff --git a/Xcode/vorbis/vorbis.xcodeproj/project.pbxproj b/Xcode/vorbis/vorbis.xcodeproj/project.pbxproj
+index 26215ca2..d04c3408 100644
+--- a/Xcode/vorbis/vorbis.xcodeproj/project.pbxproj
++++ b/Xcode/vorbis/vorbis.xcodeproj/project.pbxproj
+@@ -351,7 +351,7 @@
+ 					"\"$(SRCROOT)\"",
+ 					"\"$(SRCROOT)/../../external/vorbis/lib\"",
+ 				);
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+@@ -416,7 +416,7 @@
+ 					"\"$(SRCROOT)\"",
+ 					"\"$(SRCROOT)/../../external/vorbis/lib\"",
+ 				);
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+diff --git a/Xcode/wavpack/wavpack.xcodeproj/project.pbxproj b/Xcode/wavpack/wavpack.xcodeproj/project.pbxproj
+index dc6b90d5..e503ff46 100644
+--- a/Xcode/wavpack/wavpack.xcodeproj/project.pbxproj
++++ b/Xcode/wavpack/wavpack.xcodeproj/project.pbxproj
+@@ -382,7 +382,7 @@
+ 					"\"$(SRCROOT)/../../external/wavpack/silk/float\"",
+ 					"\"$(SRCROOT)/../../external/wavpack/silk/fixed\"",
+ 				);
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+@@ -455,7 +455,7 @@
+ 					"\"$(SRCROOT)/../../external/wavpack/silk/float\"",
+ 					"\"$(SRCROOT)/../../external/wavpack/silk/fixed\"",
+ 				);
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+diff --git a/Xcode/xmp/xmp.xcodeproj/project.pbxproj b/Xcode/xmp/xmp.xcodeproj/project.pbxproj
+index 7928920b..9ad98d2b 100644
+--- a/Xcode/xmp/xmp.xcodeproj/project.pbxproj
++++ b/Xcode/xmp/xmp.xcodeproj/project.pbxproj
+@@ -578,7 +578,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+@@ -644,7 +644,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+ 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
