@@ -80,6 +80,7 @@
 		4D570E4E2F8193E6000680C7 /* clacon.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4D570E4D2F8193E6000680C7 /* clacon.ttf */; };
 		4D570E502F8193F8000680C7 /* console02.tga in Resources */ = {isa = PBXBuildFile; fileRef = 4D570E4F2F8193F8000680C7 /* console02.tga */; };
 		4D570E522F81940B000680C7 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 4D570E512F81940B000680C7 /* config.xml */; };
+		4D570E542F819600000680C7 /* OpenClaw/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4D570E532F819600000680C7 /* OpenClaw/Assets.xcassets */; };
 		51AEF862B610C8DCEA3C10D0 /* JoystickRecognizer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A304F929B80A97AE57327B64 /* JoystickRecognizer.cpp */; };
 		51DA4B874D777029D0106390 /* tinystr.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E1B252BD2E675819F1187565 /* tinystr.cpp */; };
 		5289DC69D44AC31381C0A1F5 /* ScoreComponent.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1770A24ED247128C6227BAA3 /* ScoreComponent.cpp */; };
@@ -131,8 +132,6 @@
 		9C8057DB1B023EC8885D56C2 /* EventMgrImpl.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8E2E1AE70FC1B592C400B869 /* EventMgrImpl.cpp */; };
 		9D392060CA76B2931A97E02D /* ClawGameLogic.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 18ABCD4EBF600B6ADFAACB87 /* ClawGameLogic.cpp */; };
 		9E2B5623DBAF7B33F9498B14 /* TouchManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CB777645CE9C4A07ECBB7B03 /* TouchManager.cpp */; };
-		AA1234567890ABCDEF012345 /* VpadOverlay.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BB1234567890ABCDEF012345 /* VpadOverlay.cpp */; };
-		DD0000000000000000000001 /* GamepadController.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DD0000000000000000000002 /* GamepadController.cpp */; };
 		A02467694BFCF5BB3537AADE /* ActorFactory.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2BDAAC504B7615702F9CE45F /* ActorFactory.cpp */; };
 		A04040944BDA9FF13EC52535 /* PredefinedMoveComponent.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2AC108E5451F85367D3A9D3 /* PredefinedMoveComponent.cpp */; };
 		A15A43F33A1669F66CF2B177 /* ScoreScreenCommon.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9BB835E061B072BA7F00DA1F /* ScoreScreenCommon.cpp */; };
@@ -143,6 +142,7 @@
 		A7E11C1AE153F72514846111 /* EnemyAIComponent.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 99DFCD3B84A38D05A5F3256B /* EnemyAIComponent.cpp */; };
 		A946D4E4CE4BC21AE078419A /* PowerupSparkleAIComponent.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E39220F8D8F725E20FBFF4D1 /* PowerupSparkleAIComponent.cpp */; };
 		A9695ACBD102DEDA0251ECCD /* XmlLoader.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 471F2DC96895FD576A211A74 /* XmlLoader.cpp */; };
+		AA1234567890ABCDEF012345 /* VpadOverlay.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BB1234567890ABCDEF012345 /* VpadOverlay.cpp */; };
 		AA4D0970B4C424E464F3FE10 /* ProjectileAIComponent.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 42DFF22F33802616D8CAF56E /* ProjectileAIComponent.cpp */; };
 		AB470D725BBE0321ABA3B2CF /* MemoryPool.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 469F803D1F4D343E8EC32A9D /* MemoryPool.cpp */; };
 		AB57F4AE053D7356C1A14D78 /* AnimationComponent.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BE50C6373A4C2971ACD0E73C /* AnimationComponent.cpp */; };
@@ -181,6 +181,7 @@
 		DB926795585C06CEF123D457 /* RezArchiveFile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C2444B33A2882729A91BAC8B /* RezArchiveFile.cpp */; };
 		DC02DBE75A66AA86E7028D08 /* Process.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C8E15D6D2187DFF6FB6ACC52 /* Process.cpp */; };
 		DC042CFFF023E551BC299C12 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 429D6A9A87B5D8045703E0CB /* AudioToolbox.framework */; };
+		DD0000000000000000000001 /* GamepadController.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DD0000000000000000000002 /* GamepadController.cpp */; };
 		DFF490DA129146FCF47D3822 /* PhysicsDebugDrawer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D7512493C6D4D6DC2BB82F47 /* PhysicsDebugDrawer.cpp */; };
 		E0118C15014D9D95C46B22C2 /* AniFile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 06DED2B0D47AC71C86F48D8E /* AniFile.cpp */; };
 		E076C5BFB4C9ACD8F5B1ECA8 /* TapRecognizer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D4893307BCD096D5ACF02E1B /* TapRecognizer.cpp */; };
@@ -543,6 +544,7 @@
 		4D570E4D2F8193E6000680C7 /* clacon.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = clacon.ttf; sourceTree = "<group>"; };
 		4D570E4F2F8193F8000680C7 /* console02.tga */ = {isa = PBXFileReference; lastKnownFileType = file; path = console02.tga; sourceTree = "<group>"; };
 		4D570E512F81940B000680C7 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
+		4D570E532F819600000680C7 /* OpenClaw/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = OpenClaw/Assets.xcassets; sourceTree = "<group>"; };
 		4DD15B93AD07F449C541BB33 /* AnimationComponent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AnimationComponent.h; sourceTree = "<group>"; };
 		4EAA31A21358158109D80C34 /* b2Fixture.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = b2Fixture.cpp; sourceTree = "<group>"; };
 		4F69B60A766FF1A01BB952CC /* b2Math.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = b2Math.h; sourceTree = "<group>"; };
@@ -697,6 +699,7 @@
 		B86683B176C56E2C6FF51F97 /* Console.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Console.h; sourceTree = "<group>"; };
 		B9847D58C33A51A9DF9F7B37 /* Util.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Util.cpp; sourceTree = "<group>"; };
 		BA0B611CE052A6A41EE11D24 /* HealthComponent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HealthComponent.h; sourceTree = "<group>"; };
+		BB1234567890ABCDEF012345 /* VpadOverlay.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VpadOverlay.cpp; sourceTree = "<group>"; };
 		BC9874BCFAAA2D8EE89AA656 /* AmmoComponent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AmmoComponent.h; sourceTree = "<group>"; };
 		BCE42206A20259C4FA94CF8E /* b2CollideEdge.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = b2CollideEdge.cpp; sourceTree = "<group>"; };
 		BCF83C60933ECEA7B5DF4EE8 /* ClawLevelUtil.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ClawLevelUtil.h; sourceTree = "<group>"; };
@@ -723,10 +726,7 @@
 		CA263CB64DD0B0938470AC78 /* PredefinedMoveComponent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PredefinedMoveComponent.h; sourceTree = "<group>"; };
 		CAB55EE591F545BE6203E68A /* PathElevatorComponent.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PathElevatorComponent.cpp; sourceTree = "<group>"; };
 		CB777645CE9C4A07ECBB7B03 /* TouchManager.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TouchManager.cpp; sourceTree = "<group>"; };
-		BB1234567890ABCDEF012345 /* VpadOverlay.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VpadOverlay.cpp; sourceTree = "<group>"; };
 		CC1234567890ABCDEF012345 /* VpadOverlay.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VpadOverlay.h; sourceTree = "<group>"; };
-		DD0000000000000000000002 /* GamepadController.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = GamepadController.cpp; sourceTree = "<group>"; };
-		DD0000000000000000000003 /* GamepadController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GamepadController.h; sourceTree = "<group>"; };
 		CEE98DE8C9B328DDBCB6776D /* PcxLoader.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PcxLoader.cpp; sourceTree = "<group>"; };
 		CF5FB181617B3BA000A4B30F /* b2FrictionJoint.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = b2FrictionJoint.h; sourceTree = "<group>"; };
 		CFB5521414CF1D76E9D44395 /* WwdFile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WwdFile.cpp; sourceTree = "<group>"; };
@@ -760,6 +760,8 @@
 		DC09767915958C5634CF3D82 /* AreaDamageComponent.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = AreaDamageComponent.cpp; sourceTree = "<group>"; };
 		DC413904EE353DB6B2D36011 /* b2DistanceJoint.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = b2DistanceJoint.h; sourceTree = "<group>"; };
 		DCE53780CA7205D2A1B935B9 /* FollowableComponent.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = FollowableComponent.cpp; sourceTree = "<group>"; };
+		DD0000000000000000000002 /* GamepadController.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = GamepadController.cpp; sourceTree = "<group>"; };
+		DD0000000000000000000003 /* GamepadController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GamepadController.h; sourceTree = "<group>"; };
 		DFD939D7311C2E526488BB72 /* PressRecognizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PressRecognizer.h; sourceTree = "<group>"; };
 		E1B252BD2E675819F1187565 /* tinystr.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = tinystr.cpp; sourceTree = "<group>"; };
 		E1CA8167F60F6588E880C811 /* b2WeldJoint.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = b2WeldJoint.h; sourceTree = "<group>"; };
@@ -897,6 +899,8 @@
 		0AC47EB3330DD87C3F60BDB4 = {
 			isa = PBXGroup;
 			children = (
+				4D514C992F82C71400044052 /* media */,
+				4D570E532F819600000680C7 /* OpenClaw/Assets.xcassets */,
 				4D570E4A2F8193AC000680C7 /* Collateral */,
 				003EC3C745A8C9CD0CCA862D /* Sources */,
 				1C3AE29B16314BD23DE6DED0 /* iOS-Support */,
@@ -1116,6 +1120,13 @@
 				3F8A00EC06271F8F66800EE1 /* XmlMacros.h */,
 			);
 			path = Engine;
+			sourceTree = "<group>";
+		};
+		4D514C992F82C71400044052 /* media */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = media;
 			sourceTree = "<group>";
 		};
 		4D51738A2F8175A300BF11EC /* Recovered References */ = {
@@ -1949,6 +1960,7 @@
 				4D570E4E2F8193E6000680C7 /* clacon.ttf in Resources */,
 				4D570E4C2F8193CB000680C7 /* ASSETS.ZIP in Resources */,
 				4D570E522F81940B000680C7 /* config.xml in Resources */,
+				4D570E542F819600000680C7 /* OpenClaw/Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2182,6 +2194,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
@@ -2281,6 +2294,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
